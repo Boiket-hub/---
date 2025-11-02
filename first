@@ -1,0 +1,176 @@
+using namespace std;
+#include <iostream>
+#include <sstream>
+#include <vector>
+
+struct Block
+{
+
+    int posX;
+    int posY;
+    string facing;
+    string name;
+    float hardnessValues;
+    void brakeBlock()
+    {
+        if (hardnessValues > -1)
+            cout << "чтоб сломать "<<name<<" рукой вам понадобится "<<hardnessValues*5<<" cекунд";
+        else
+        {
+            cout << "вы не можете сломать "<< name;
+        }
+    }
+    void runToBlock()
+    {
+        cout << "чтобы добежать от спавна до блока вам потребуется " << sqrt(posY * posY + posX * posX) / 6 << " cекунд";
+    }
+    void runAndBrakeBlock()
+    {
+        cout << "чтобы добежать от спавна и сломать " << name << " вам потребуется " << hardnessValues * 5 + sqrt(posY * posY + posX * posX) / 6 << " cекунд";
+    }
+};
+
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+
+    Block Obsidian;
+    Obsidian.name = "Obsidian";
+    Obsidian.hardnessValues = 50;
+
+    Block Bedrock;
+    Bedrock.name = "Bedrock";
+    Bedrock.hardnessValues = -5;
+
+    Block DiamondOre;
+    DiamondOre.name = "Diamond Ore";
+    DiamondOre.hardnessValues = 4.5;
+
+    Block CoalOre;
+    CoalOre.name = "Coal Ore";
+    CoalOre.hardnessValues = 3;
+
+    Block IronOre;
+    IronOre.name = "Irone Ore";
+    IronOre.hardnessValues = 4;
+
+    Block EmeraldOre;
+    EmeraldOre.name = "Emerald Ore";
+    EmeraldOre.hardnessValues = 5;
+    int a = 1;
+    int b = 0;
+    while (a != 0)
+    {
+        cout << "введите число от 1 до 6 ";
+        cin >> a;
+        cout << "введите что хотите сделать \n [1]Узнать сколько ломать блок \n [2]Узнать сколько бежать до блока \n [3]Узнать сколько бежать до блока и сломать его ";
+        cin >> b;
+        a = a * 10+b;
+        switch (a)
+        {
+        case 11:
+            Obsidian.brakeBlock();
+            break;
+        case 12:
+            cout << "Введите координаты блока ";
+            cin>>Obsidian.posX;
+            cin >> Obsidian.posY;
+            Obsidian.runToBlock();
+            break;
+        case 13:
+            cout << "Введите координаты блока ";
+            cin >> Obsidian.posX;
+            cin >> Obsidian.posY;
+            Obsidian.runAndBrakeBlock();
+            break;
+
+
+        case 21:
+            cout << "сломать нельзя";
+            break;
+        case 22:
+            cout << "Введите координаты блока ";
+            cin >> Bedrock.posX;
+            cin >> Bedrock.posY;
+            Obsidian.runToBlock();
+            break;
+        case 23:
+            cout << "сломать нельзя";
+            break;
+
+
+
+        case 31:
+            DiamondOre.brakeBlock();
+            break;
+        case 32:
+            cout << "Введите координаты блока ";
+            cin >> DiamondOre.posX;
+            cin >> DiamondOre.posY;
+            DiamondOre.runToBlock();
+            break;
+        case 33:
+            cout << "Введите координаты блока ";
+            cin >> DiamondOre.posX;
+            cin >> DiamondOre.posY;
+            DiamondOre.runAndBrakeBlock();
+            break;
+
+
+
+        case 41:
+            CoalOre.brakeBlock();
+            break;
+        case 42:
+            cout << "Введите координаты блока ";
+            cin >> CoalOre.posX;
+            cin >> CoalOre.posY;
+            CoalOre.runToBlock();
+            break;
+        case 43:
+            cout << "Введите координаты блока ";
+            cin >> CoalOre.posX;
+            cin >> CoalOre.posY;
+            CoalOre.runAndBrakeBlock();
+            break;
+
+
+
+        case 51:
+            IronOre.brakeBlock();
+            break;
+        case 52:
+            cout << "Введите координаты блока ";
+            cin >> IronOre.posX;
+            cin >> IronOre.posY;
+            IronOre.runToBlock();
+            break;
+        case 53:
+            cout << "Введите координаты блока ";
+            cin >> IronOre.posX;
+            cin >> IronOre.posY;
+            IronOre.runAndBrakeBlock();
+            break;
+
+
+        case 61:
+            EmeraldOre.brakeBlock();
+            break;
+        case 62:
+            cout << "Введите координаты блока ";
+            cin >> EmeraldOre.posX;
+            cin >> EmeraldOre.posY;
+            EmeraldOre.runToBlock();
+            break;
+        case 63:
+            cout << "Введите координаты блока ";
+            cin >> EmeraldOre.posX;
+            cin >> EmeraldOre.posY;
+            EmeraldOre.runAndBrakeBlock();
+            break;
+
+
+        }
+    }
+     
+}
